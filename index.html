@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Partnership Accounts — Quiz Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="topbar"></div>
+
+<div class="hero">
+  <div class="container">
+    <div class="eyebrow">Learn with RK</div>
+    <h1>Partnership Accounts, module by module.</h1>
+    <p>Test yourself module by module. Every quiz saves your score to a shared leaderboard, and shows you exactly which questions to revisit. Play step-by-step simulation games that post real entries to a live Balance Sheet, and read the notes for every module right in your browser — on your phone too.</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <div class="section-head"><h2>Available quizzes</h2><div class="rule"></div></div>
+    <div id="quizList" class="quiz-list">
+      <div class="empty-note">Loading quizzes…</div>
+    </div>
+
+    <div class="section-head" id="games"><h2>Simulation games</h2><div class="rule"></div></div>
+    <div id="gameList" class="quiz-list">
+      <div class="empty-note">Loading games…</div>
+    </div>
+
+    <div class="section-head"><h2>Reading material</h2><div class="rule"></div></div>
+    <div id="readList" class="quiz-list">
+      <div class="empty-note">Loading modules…</div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">Partnership Accounts — Quiz Hub - Rajakrishnan Manivel https://learnwithrk.blogspot.com/</div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script>
+QuizApp.renderTopbar();
+
+(async function loadQuizzes() {
+  const listEl = document.getElementById("quizList");
+  try {
+    const manifest = await (await fetch("quizzes/manifest.json")).json();
+    if (!manifest.length) {
+      listEl.innerHTML = `<div class="empty-note">No quizzes published yet — check back soon.</div>`;
+      return;
+    }
+    listEl.innerHTML = manifest.map((q) => `
+      <div class="quiz-card">
+        <div class="num">${QuizApp.escapeHtml((q.title.match(/^[\d.]+/) || [""])[0] || "—")}</div>
+        <div class="body">
+          <h3>${QuizApp.escapeHtml(q.title)}</h3>
+          <div class="meta">${q.subject ? QuizApp.escapeHtml(q.subject) + " · " : ""}${q.questionCount} questions</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="leaderboard.html?id=${encodeURIComponent(q.id)}">Leaderboard</a>
+          <a class="btn btn-primary" href="quiz.html?id=${encodeURIComponent(q.id)}">Start Quiz</a>
+        </div>
+      </div>
+    `).join("");
+  } catch (e) {
+    listEl.innerHTML = `<div class="empty-note">Couldn't load the quiz list (${QuizApp.escapeHtml(e.message)}).</div>`;
+  }
+})();
+
+(async function loadGames() {
+  const listEl = document.getElementById("gameList");
+  try {
+    const manifest = await (await fetch("games/manifest.json")).json();
+    if (!manifest.length) {
+      listEl.innerHTML = `<div class="empty-note">No games published yet — check back soon.</div>`;
+      return;
+    }
+    let html = "", lastModule = null;
+    manifest.forEach((g) => {
+      if (g.module !== lastModule) {
+        html += `<div class="module-label">Module ${QuizApp.escapeHtml(String(g.module))} · ${QuizApp.escapeHtml(g.moduleTitle)}</div>`;
+        lastModule = g.module;
+      }
+      let best = "";
+      try {
+        const b = JSON.parse(localStorage.getItem("pa_game_best_" + g.id) || "null");
+        if (b) best = ` · Your best: ${b.score}/${b.total}`;
+      } catch (e) { /* ignore */ }
+      html += `
+      <div class="quiz-card">
+        <div class="num">${QuizApp.escapeHtml(g.num)}</div>
+        <div class="body">
+          <h3>${QuizApp.escapeHtml(g.title)}<span class="pill pill-diff">${QuizApp.escapeHtml(g.difficulty)}</span></h3>
+          <div class="meta">${QuizApp.escapeHtml(g.subtitle)}<br>Illustration ${QuizApp.escapeHtml(g.num)} · ${g.stepCount} steps · ${g.maxPoints} points${best}</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="leaderboard.html?id=${encodeURIComponent("game-" + g.id)}">Leaderboard</a>
+          <a class="btn btn-primary" href="game.html?id=${encodeURIComponent(g.id)}">Play</a>
+        </div>
+      </div>`;
+    });
+    listEl.innerHTML = html;
+  } catch (e) {
+    listEl.innerHTML = `<div class="empty-note">Couldn't load the game list (${QuizApp.escapeHtml(e.message)}).</div>`;
+  }
+})();
+
+(async function loadReads() {
+  const listEl = document.getElementById("readList");
+  try {
+    const manifest = await (await fetch("reads/manifest.json")).json();
+    if (!manifest.length) {
+      listEl.innerHTML = `<div class="empty-note">No reading material published yet — check back soon.</div>`;
+      return;
+    }
+    listEl.innerHTML = manifest.map((r) => `
+      <div class="quiz-card">
+        <div class="num">${QuizApp.escapeHtml((r.title.match(/^[\d.]+/) || [""])[0] || "—")}</div>
+        <div class="body">
+          <h3>${QuizApp.escapeHtml(r.title)}</h3>
+          <div class="meta">${r.subject ? QuizApp.escapeHtml(r.subject) + " · " : ""}${r.sectionCount} sections</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="read.html?id=${encodeURIComponent(r.id)}">Read</a>
+        </div>
+      </div>
+    `).join("");
+  } catch (e) {
+    listEl.innerHTML = `<div class="empty-note">Couldn't load the reading list (${QuizApp.escapeHtml(e.message)}).</div>`;
+  }
+})();
+</script>
+</body>
+</html>

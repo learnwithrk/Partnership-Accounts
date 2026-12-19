@@ -10,6 +10,9 @@ of every attempt, and a standalone **Read** page for every module's notes
 
 - **Quizzes — real content.** All 5 modules (200 questions total) are
   written from your syllabus and ready to use.
+- **Simulation games — real content (Module 1).** 9 games built from
+  `Partnership_Admission_All_Problems.xlsx` and checked against
+  `Partnership_Admission_Solutions.xlsx`; see "Simulation games" below.
 - **Reading material — still placeholder.** `reads/*.json` holds dummy
   sections until you send the Word documents with your module notes; see
   "Replacing the reading material" below.
@@ -19,15 +22,19 @@ of every attempt, and a standalone **Read** page for every module's notes
 ```
 index.html          Home page — quiz list + reading-material list
 quiz.html             Quiz runner (?id=<quiz-id>)
+game.html             Simulation game runner (?id=<game-id>)
 read.html             Standalone reading page (?id=<module-id>) — TOC + prev/next
 leaderboard.html       Standalone leaderboard view (?id=<quiz-id>)
 css/style.css          Shared styling (includes the read-page layout)
 js/app.js              Login, header, leaderboard read/write
 js/quiz-engine.js      Quiz rendering, scoring, review screen
+js/game-engine.js      Simulation games: steps, grading, live books, scoring
 js/read-engine.js      Reading page: TOC, active-section highlighting, prev/next
 js/firebase-config.js  Firebase keys (same project as the other two sites)
 quizzes/manifest.json  List of published quizzes
 quizzes/*.json          One quiz per module — real questions, 200 total
+games/manifest.json    List of simulation games (module, difficulty, points)
+games/*.json            One game per illustration (steps, answers, opening books)
 reads/manifest.json    List of published reading modules
 reads/*.json            One placeholder reading module per module (4 dummy sections each)
 firestore.rules.txt    Security rules (same rules as the other two sites)
@@ -86,3 +93,38 @@ question:
 ```
 `answer` is the zero-based index of the correct option. Update
 `questionCount` in `quizzes/manifest.json` to match.
+
+## 6. Simulation games (Module 1 — Admission of a Partner)
+
+Each illustration from your problem sheet is a game. The student plays the
+firm's accountant: every correct step (a ratio, a journal entry, a working
+grid, a decision) is **posted to a live Balance Sheet panel**, and the game
+ends with the new firm's books balanced.
+
+| Game | Illustration | Skill |
+|---|---|---|
+| The Revaluation Desk | 22 | Revaluation — revised values recorded |
+| Memorandum Mode | 23 | Revaluation — values NOT recorded (memorandum account) |
+| Whose Reserves Are These? | 24 | Accumulated profits, funds and reserves |
+| The Capital Balancer | 25 | Adjusting capitals; Z's capital |
+| The Goodwill Ledger | 28 | Goodwill, reserve and revaluation together |
+| Cash Out the Goodwill | 29 | New partner's goodwill withdrawn |
+| Sacrifice & Gain | 31 | Sacrificing and gaining ratio |
+| The Proportionate Capital Challenge | 33 | New partner's capital in proportion |
+| Level the Capitals | 38 | Adjusting capitals to a fixed total |
+
+**Scoring.** Full points for a first-time answer; 60% on the second try, 30%
+on the third, 0 if the answer is revealed; a hint costs 25%. Scores go to the
+same Firestore `scores` collection as the quizzes (id `game-<game-id>`), so
+**no change to the Firebase rules or project is needed**. Best scores are also
+remembered in the student's browser and shown on the home page.
+
+**Capital accounts** are practised as roll-forward workings (opening balance
++/− each adjustment), which carry the same figures as the two-sided T-account
+but fit on a phone screen.
+
+**Adding more games (Modules 2–5).** Add a `games/<id>.json` file following
+an existing one (opening books, steps, effects) and one entry in
+`games/manifest.json` with `"module": 2` — the home page groups games by
+module automatically. Every step lists its `effects` on the books; make sure
+liabilities still equal assets after each step.

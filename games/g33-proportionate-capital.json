@@ -1,0 +1,283 @@
+{
+ "id": "g33-proportionate-capital",
+ "num": "33",
+ "title": "The Proportionate Capital Challenge",
+ "subtitle": "C must bring 50% of the adjusted capitals of A and B",
+ "difficulty": "Medium",
+ "topic": "Proportionate capital",
+ "source": "Illustration 33",
+ "firm": "A & B",
+ "scenario": "A and B share profits 3 : 1 and admit C for a 1/5th share. C must bring in capital equal to 50% of the ADJUSTED capitals of A and B — so the books must be put in order before his figure can be found.",
+ "terms": [
+  "C is admitted for a 1/5th share.",
+  "Building is revalued at Rs. 1,20,000.",
+  "Plant is depreciated to 80%.",
+  "Provision for bad debts is made at 5%.",
+  "Stock is revalued at Rs. 30,000.",
+  "C should introduce 50% of the adjusted capitals of both A and B."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "capA",
+    "label": "A's Capital",
+    "side": "L",
+    "amount": 80000,
+    "hide0": false
+   },
+   {
+    "id": "capB",
+    "label": "B's Capital",
+    "side": "L",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "capC",
+    "label": "C's Capital",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "reserve",
+    "label": "Reserve",
+    "side": "L",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "creditors",
+    "label": "Creditors",
+    "side": "L",
+    "amount": 60000,
+    "hide0": false
+   },
+   {
+    "id": "bp",
+    "label": "Bills Payable",
+    "side": "L",
+    "amount": 20000,
+    "hide0": false
+   },
+   {
+    "id": "reval",
+    "label": "Revaluation A/c",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "bldg",
+    "label": "Buildings",
+    "side": "A",
+    "amount": 100000,
+    "hide0": false
+   },
+   {
+    "id": "plant",
+    "label": "Plant",
+    "side": "A",
+    "amount": 25000,
+    "hide0": false
+   },
+   {
+    "id": "stock",
+    "label": "Stock",
+    "side": "A",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "debtors",
+    "label": "Debtors",
+    "side": "A",
+    "amount": 70000,
+    "hide0": false
+   },
+   {
+    "id": "prov",
+    "label": "Less: Provision for bad debts",
+    "side": "A",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "cash",
+    "label": "Cash",
+    "side": "A",
+    "amount": 5000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "Revaluation A/c",
+  "Buildings A/c",
+  "Plant A/c",
+  "Stock A/c",
+  "Provision for Bad Debts A/c",
+  "Reserve A/c",
+  "A's Capital A/c",
+  "B's Capital A/c",
+  "C's Capital A/c",
+  "Cash A/c"
+ ],
+ "steps": [
+  {
+   "type": "choice",
+   "title": "When are capitals 'adjusted'?",
+   "prompt": "C must bring 50% of the ADJUSTED capitals of A and B. At which point do you measure those capitals?",
+   "options": [
+    "Before any revaluation or reserve adjustments",
+    "After crediting A and B with the revaluation result and their share of the reserve — before C's cash comes in",
+    "After C's cash has been received",
+    "Using only the opening capitals"
+   ],
+   "answer": 1,
+   "explain": "Adjusted capitals = opening capitals + share of revaluation profit/loss + share of reserves, all in the old ratio, before C pays anything.",
+   "hint": "The adjustments belong to the old partners, so they come first.",
+   "points": 50,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "The Revaluation Account",
+   "prompt": "Work out each item of the Revaluation A/c and the net profit.",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Loss on plant (to 80%)",
+     "a": 5000
+    },
+    {
+     "label": "Provision for bad debts (5%)",
+     "a": 3500
+    },
+    {
+     "label": "Loss on stock",
+     "a": 10000
+    },
+    {
+     "label": "Gain on building",
+     "a": 20000
+    },
+    {
+     "label": "Net revaluation profit",
+     "a": 1500
+    }
+   ],
+   "tol": 0,
+   "explain": "Losses: 5,000 + 3,500 + 10,000 = 18,500. Gain: 20,000. Net profit = 1,500.",
+   "hint": "Plant 25,000 × 20% fall; provision 5% × 70,000; stock 40,000 − 30,000.",
+   "points": 120,
+   "effects": {
+    "plant": -5000,
+    "prov": -3500,
+    "stock": -10000,
+    "bldg": 20000,
+    "reval": 1500
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Share the revaluation profit",
+   "prompt": "Share the Rs. 1,500 profit between A and B in the old ratio (3 : 1).",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "A's share",
+     "a": 1125
+    },
+    {
+     "label": "B's share",
+     "a": 375
+    }
+   ],
+   "tol": 0,
+   "explain": "1,500 × 3/4 = 1,125 and 1,500 × 1/4 = 375.",
+   "hint": "Old partners, old ratio.",
+   "points": 80,
+   "effects": {
+    "reval": -1500,
+    "capA": 1125,
+    "capB": 375
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Share the Reserve",
+   "prompt": "Distribute the Reserve of Rs. 40,000 between A and B in the old ratio.",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "A's share",
+     "a": 30000
+    },
+    {
+     "label": "B's share",
+     "a": 10000
+    }
+   ],
+   "tol": 0,
+   "explain": "40,000 × 3/4 = 30,000 and 40,000 × 1/4 = 10,000.",
+   "hint": "Three parts and one part.",
+   "points": 80,
+   "effects": {
+    "reserve": -40000,
+    "capA": 30000,
+    "capB": 10000
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Adjusted capitals",
+   "prompt": "What are A's and B's adjusted capitals?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "A's adjusted capital",
+     "a": 111125
+    },
+    {
+     "label": "B's adjusted capital",
+     "a": 50375
+    }
+   ],
+   "tol": 0,
+   "explain": "A: 80,000 + 1,125 + 30,000 = 1,11,125. B: 40,000 + 375 + 10,000 = 50,375.",
+   "hint": "Opening + profit share + reserve share.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "C's capital",
+   "prompt": "C brings 50% of the combined adjusted capitals of A and B. How much?",
+   "answer": 80750,
+   "tol": 0,
+   "explain": "(1,11,125 + 50,375) = 1,61,500 × 50% = 80,750.",
+   "hint": "Add the two adjusted capitals and halve.",
+   "points": 80,
+   "effects": {
+    "cash": 80750,
+    "capC": 80750
+   }
+  },
+  {
+   "type": "number",
+   "title": "Check the new Balance Sheet",
+   "prompt": "What is the total of the new Balance Sheet?",
+   "answer": 322250,
+   "tol": 0,
+   "explain": "Old total 2,40,000 + net revaluation profit 1,500 + C's cash 80,750 = 3,22,250...",
+   "hint": "Read it from the books panel.",
+   "points": 60,
+   "effects": {}
+  }
+ ],
+ "finalNote": "C's capital is fixed by the adjusted capitals — and the books balance at Rs. 3,22,250.",
+ "finalTotal": 322250,
+ "maxPoints": 570
+}

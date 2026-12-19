@@ -1,0 +1,391 @@
+{
+ "id": "g28-goodwill-ledger",
+ "num": "28",
+ "title": "The Goodwill Ledger",
+ "subtitle": "Padma & Renuka admit Kavitha — six entries, one balanced firm",
+ "difficulty": "Hard",
+ "topic": "Sundry illustration — goodwill, reserve and revaluation together",
+ "source": "Madras, BCS Oct. 2000",
+ "firm": "Padma & Renuka",
+ "scenario": "Padma and Renuka (profits 3 : 1) agree to admit Kavitha on 31st March 2000. Her cash covers both capital and goodwill, an old loss must be cleared, half of the General Reserve becomes a provision, and two assets are revalued. A long job — take it one entry at a time.",
+ "terms": [
+  "Kavitha is entitled to one-fourth of the profits.",
+  "She brings in Rs. 21,000, of which Rs. 10,000 is her share of goodwill, retained in the business.",
+  "Depreciation on furniture @ 15%.",
+  "Stock is revalued at Rs. 6,500.",
+  "50% of the General Reserve is to remain as a provision for bad and doubtful debts."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "capP",
+    "label": "Padma's Capital",
+    "side": "L",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "capR",
+    "label": "Renuka's Capital",
+    "side": "L",
+    "amount": 30000,
+    "hide0": false
+   },
+   {
+    "id": "capK",
+    "label": "Kavitha's Capital",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "gr",
+    "label": "General Reserve",
+    "side": "L",
+    "amount": 20000,
+    "hide0": false
+   },
+   {
+    "id": "creditors",
+    "label": "Sundry Creditors",
+    "side": "L",
+    "amount": 20000,
+    "hide0": false
+   },
+   {
+    "id": "gw",
+    "label": "Goodwill A/c (premium)",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "reval",
+    "label": "Revaluation A/c",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "lb",
+    "label": "Land & Buildings",
+    "side": "A",
+    "amount": 30000,
+    "hide0": false
+   },
+   {
+    "id": "furn",
+    "label": "Furniture",
+    "side": "A",
+    "amount": 2000,
+    "hide0": false
+   },
+   {
+    "id": "stock",
+    "label": "Stock",
+    "side": "A",
+    "amount": 8000,
+    "hide0": false
+   },
+   {
+    "id": "debtors",
+    "label": "Sundry Debtors",
+    "side": "A",
+    "amount": 60000,
+    "hide0": false
+   },
+   {
+    "id": "prov",
+    "label": "Less: Provision for bad & doubtful debts",
+    "side": "A",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "cash",
+    "label": "Cash",
+    "side": "A",
+    "amount": 4000,
+    "hide0": false
+   },
+   {
+    "id": "pl",
+    "label": "Profit & Loss A/c (loss)",
+    "side": "A",
+    "amount": 6000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "Cash A/c",
+  "Kavitha's Capital A/c",
+  "Goodwill A/c",
+  "Padma's Capital A/c",
+  "Renuka's Capital A/c",
+  "Profit & Loss A/c",
+  "General Reserve A/c",
+  "Provision for Bad & Doubtful Debts A/c",
+  "Revaluation A/c",
+  "Furniture A/c",
+  "Stock A/c",
+  "Sundry Debtors A/c"
+ ],
+ "steps": [
+  {
+   "type": "ratio",
+   "title": "The new ratio",
+   "prompt": "Kavitha gets 1/4th. Padma and Renuka share the remaining 3/4ths in 3 : 1. What is the new ratio Padma : Renuka : Kavitha?",
+   "labels": [
+    "Padma",
+    "Renuka",
+    "Kavitha"
+   ],
+   "answer": [
+    9,
+    3,
+    4
+   ],
+   "explain": "Padma = 3/4 × 3/4 = 9/16, Renuka = 3/4 × 1/4 = 3/16, Kavitha = 4/16. So 9 : 3 : 4.",
+   "hint": "Divide the 3/4ths in 3 : 1.",
+   "points": 80,
+   "effects": {}
+  },
+  {
+   "type": "ratio",
+   "title": "The sacrificing ratio",
+   "prompt": "Kavitha's share comes out of the old partners' shares. What is the sacrificing ratio Padma : Renuka?",
+   "labels": [
+    "Padma",
+    "Renuka"
+   ],
+   "answer": [
+    3,
+    1
+   ],
+   "explain": "Padma sacrifices 3/4 − 9/16 = 3/16; Renuka sacrifices 1/4 − 3/16 = 1/16. Sacrificing ratio = 3 : 1 — the same as the old ratio, because Kavitha takes her share from both in proportion.",
+   "hint": "Sacrifice = old share − new share.",
+   "points": 80,
+   "effects": {}
+  },
+  {
+   "type": "journal",
+   "title": "Journal 1: Kavitha's cash",
+   "prompt": "Kavitha pays Rs. 21,000 in cash: Rs. 11,000 is her capital and Rs. 10,000 is goodwill. Pass the entry.",
+   "lines": [
+    {
+     "acct": "Cash A/c",
+     "dr": 21000
+    },
+    {
+     "acct": "Kavitha's Capital A/c",
+     "cr": 11000
+    },
+    {
+     "acct": "Goodwill A/c",
+     "cr": 10000
+    }
+   ],
+   "narration": "Being cash brought in for capital and goodwill by the new partner",
+   "tol": 0,
+   "explain": "Cash 21,000 is debited; Kavitha's capital 11,000 and the goodwill premium 10,000 are credited.",
+   "hint": "Three lines: one debit, two credits.",
+   "points": 100,
+   "effects": {
+    "cash": 21000,
+    "capK": 11000,
+    "gw": 10000
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal 2: share the goodwill",
+   "prompt": "The goodwill premium belongs to the partners who sacrificed. Share it in the sacrificing ratio.",
+   "lines": [
+    {
+     "acct": "Goodwill A/c",
+     "dr": 10000
+    },
+    {
+     "acct": "Padma's Capital A/c",
+     "cr": 7500
+    },
+    {
+     "acct": "Renuka's Capital A/c",
+     "cr": 2500
+    }
+   ],
+   "narration": "Being goodwill credited to the old partners in the sacrificing ratio",
+   "tol": 0,
+   "explain": "10,000 × 3/4 = 7,500 to Padma and 10,000 × 1/4 = 2,500 to Renuka.",
+   "hint": "Sacrificing ratio 3 : 1.",
+   "points": 100,
+   "effects": {
+    "gw": -10000,
+    "capP": 7500,
+    "capR": 2500
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal 3: clear the old loss",
+   "prompt": "The Profit & Loss A/c shows an accumulated loss of Rs. 6,000. Charge it to the old partners.",
+   "lines": [
+    {
+     "acct": "Padma's Capital A/c",
+     "dr": 4500
+    },
+    {
+     "acct": "Renuka's Capital A/c",
+     "dr": 1500
+    },
+    {
+     "acct": "Profit & Loss A/c",
+     "cr": 6000
+    }
+   ],
+   "narration": "Being accumulated loss debited to the old partners' accounts",
+   "tol": 0,
+   "explain": "6,000 in the old ratio 3 : 1 = 4,500 (Padma) and 1,500 (Renuka).",
+   "hint": "A debit balance of P&L is cleared by crediting it.",
+   "points": 100,
+   "effects": {
+    "pl": -6000,
+    "capP": -4500,
+    "capR": -1500
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal 4: the General Reserve",
+   "prompt": "Half of the General Reserve (Rs. 10,000) stays as a provision for bad debts; the other half goes to the old partners in the old ratio. The whole reserve is closed — pass the entry.",
+   "lines": [
+    {
+     "acct": "General Reserve A/c",
+     "dr": 20000
+    },
+    {
+     "acct": "Provision for Bad & Doubtful Debts A/c",
+     "cr": 10000
+    },
+    {
+     "acct": "Padma's Capital A/c",
+     "cr": 7500
+    },
+    {
+     "acct": "Renuka's Capital A/c",
+     "cr": 2500
+    }
+   ],
+   "narration": "Being General Reserve applied as a provision and the balance distributed",
+   "tol": 0,
+   "explain": "Reserve 20,000 → 10,000 becomes a provision; the other 10,000 is shared 3 : 1 → 7,500 and 2,500.",
+   "hint": "One debit, three credits.",
+   "points": 120,
+   "effects": {
+    "gr": -20000,
+    "prov": -10000,
+    "capP": 7500,
+    "capR": 2500
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal 5: revaluation",
+   "prompt": "Furniture is depreciated by 15% and stock is revalued at Rs. 6,500. Pass the entry for the losses.",
+   "lines": [
+    {
+     "acct": "Revaluation A/c",
+     "dr": 1800
+    },
+    {
+     "acct": "Furniture A/c",
+     "cr": 300
+    },
+    {
+     "acct": "Stock A/c",
+     "cr": 1500
+    }
+   ],
+   "narration": "Being depreciation in the value of furniture and stock",
+   "tol": 0,
+   "explain": "Furniture: 15% × 2,000 = 300. Stock: 8,000 − 6,500 = 1,500. Total loss 1,800.",
+   "hint": "Both are decreases, so Revaluation A/c is debited.",
+   "points": 100,
+   "effects": {
+    "furn": -300,
+    "stock": -1500,
+    "reval": -1800
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal 6: share the revaluation loss",
+   "prompt": "Share the revaluation loss between the old partners in the old ratio.",
+   "lines": [
+    {
+     "acct": "Padma's Capital A/c",
+     "dr": 1350
+    },
+    {
+     "acct": "Renuka's Capital A/c",
+     "dr": 450
+    },
+    {
+     "acct": "Revaluation A/c",
+     "cr": 1800
+    }
+   ],
+   "narration": "Being revaluation loss transferred to the old partners",
+   "tol": 0,
+   "explain": "1,800 × 3/4 = 1,350 and 1,800 × 1/4 = 450.",
+   "hint": "Loss goes to the old partners' capitals.",
+   "points": 100,
+   "effects": {
+    "reval": 1800,
+    "capP": -1350,
+    "capR": -450
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Closing capitals",
+   "prompt": "What are the capital balances in the new firm?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Padma's Capital",
+     "a": 49150
+    },
+    {
+     "label": "Renuka's Capital",
+     "a": 33050
+    },
+    {
+     "label": "Kavitha's Capital",
+     "a": 11000
+    }
+   ],
+   "tol": 0,
+   "explain": "Padma: 40,000 + 7,500 − 4,500 + 7,500 − 1,350 = 49,150. Renuka: 30,000 + 2,500 − 1,500 + 2,500 − 450 = 33,050. Kavitha: 11,000.",
+   "hint": "Add every credit and subtract every debit in each capital account.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "Check the new Balance Sheet",
+   "prompt": "What is the total of the new Balance Sheet?",
+   "answer": 113200,
+   "tol": 0,
+   "explain": "Liabilities: capitals 93,200 + creditors 20,000 = 1,13,200. Assets agree: 30,000 + 1,700 + 6,500 + 50,000 + 25,000.",
+   "hint": "The books panel shows the total.",
+   "points": 60,
+   "effects": {}
+  }
+ ],
+ "finalNote": "Six entries later, the new firm's Balance Sheet balances at Rs. 1,13,200.",
+ "finalTotal": 113200,
+ "maxPoints": 940
+}

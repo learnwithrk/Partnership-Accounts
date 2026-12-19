@@ -1,0 +1,333 @@
+{
+ "id": "g23-memorandum-mode",
+ "num": "23",
+ "title": "Memorandum Mode",
+ "subtitle": "Revalue the firm — but keep every asset at its old value",
+ "difficulty": "Hard",
+ "topic": "Revaluation of assets & liabilities (revised values NOT recorded)",
+ "source": "Illustration 23 (revised values not to be recorded)",
+ "firm": "Ramu & Gopu",
+ "scenario": "Ramu and Gopu (profits 2 : 1) are admitting Somu for a 1/4th share on 1.4.2011. The partners want the books to keep showing the OLD values of assets and liabilities, yet the revaluation must still be settled fairly between old and new partners. This calls for a memorandum account.",
+ "terms": [
+  "Somu brings Rs. 25,000 as capital for a 1/4th share.",
+  "Provision for doubtful debts is increased to Rs. 3,500.",
+  "Furniture is reduced to Rs. 3,500.",
+  "Buildings are increased by Rs. 10,000.",
+  "An investment of Rs. 1,500, not recorded in the books, is now brought into account.",
+  "A contingent liability of Rs. 800 has become a certain liability.",
+  "Assets and liabilities are to be shown at their OLD values."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "wages",
+    "label": "Wages due",
+    "side": "L",
+    "amount": 5000,
+    "hide0": false
+   },
+   {
+    "id": "creditors",
+    "label": "Sundry Creditors",
+    "side": "L",
+    "amount": 48000,
+    "hide0": false
+   },
+   {
+    "id": "capR",
+    "label": "Ramu's Capital",
+    "side": "L",
+    "amount": 60000,
+    "hide0": false
+   },
+   {
+    "id": "capG",
+    "label": "Gopu's Capital",
+    "side": "L",
+    "amount": 35000,
+    "hide0": false
+   },
+   {
+    "id": "capS",
+    "label": "Somu's Capital",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "memo",
+    "label": "Memorandum Revaluation A/c",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "cih",
+    "label": "Cash in hand",
+    "side": "A",
+    "amount": 22000,
+    "hide0": false
+   },
+   {
+    "id": "cab",
+    "label": "Cash at bank",
+    "side": "A",
+    "amount": 2000,
+    "hide0": false
+   },
+   {
+    "id": "debtors",
+    "label": "Debtors",
+    "side": "A",
+    "amount": 30000,
+    "hide0": false
+   },
+   {
+    "id": "prov",
+    "label": "Less: Provision",
+    "side": "A",
+    "amount": -2000,
+    "hide0": false
+   },
+   {
+    "id": "br",
+    "label": "Bills Receivable",
+    "side": "A",
+    "amount": 12000,
+    "hide0": false
+   },
+   {
+    "id": "stock",
+    "label": "Stock",
+    "side": "A",
+    "amount": 18000,
+    "hide0": false
+   },
+   {
+    "id": "inv",
+    "label": "Investments",
+    "side": "A",
+    "amount": 12000,
+    "hide0": false
+   },
+   {
+    "id": "furn",
+    "label": "Furniture",
+    "side": "A",
+    "amount": 4000,
+    "hide0": false
+   },
+   {
+    "id": "bldg",
+    "label": "Buildings",
+    "side": "A",
+    "amount": 50000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "Memorandum Revaluation A/c",
+  "Revaluation A/c",
+  "Ramu's Capital A/c",
+  "Gopu's Capital A/c",
+  "Somu's Capital A/c",
+  "Cash A/c",
+  "Buildings A/c",
+  "Investments A/c",
+  "Goodwill A/c"
+ ],
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Pick the right account",
+   "prompt": "The partners want assets and liabilities to stay at their old values after the revaluation. Which account captures the revaluation?",
+   "options": [
+    "Revaluation A/c — the normal account",
+    "Memorandum Revaluation A/c",
+    "Realisation A/c",
+    "Suspense A/c"
+   ],
+   "answer": 1,
+   "explain": "A Memorandum Revaluation A/c is used when revised values are NOT recorded. It is posted twice: first the revaluation, then the reverse entries that put the assets back at old values.",
+   "hint": "The question says old values are retained, so the account is only a 'memo'.",
+   "points": 50,
+   "effects": {}
+  },
+  {
+   "type": "ratio",
+   "title": "Warm-up: the new ratio",
+   "prompt": "Somu gets 1/4th and Ramu and Gopu keep sharing the rest in 2 : 1. What is the new ratio Ramu : Gopu : Somu?",
+   "labels": [
+    "Ramu",
+    "Gopu",
+    "Somu"
+   ],
+   "answer": [
+    2,
+    1,
+    1
+   ],
+   "explain": "Ramu = 2/3 × 3/4 = 1/2, Gopu = 1/3 × 3/4 = 1/4, Somu = 1/4. So 2 : 1 : 1.",
+   "hint": "3/4ths remains for the old partners.",
+   "points": 80,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "Part I — the revaluation",
+   "prompt": "Work out each item of the Memorandum Revaluation A/c (Part I) and the net profit.",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Extra provision for doubtful debts",
+     "a": 1500
+    },
+    {
+     "label": "Reduction in furniture",
+     "a": 500
+    },
+    {
+     "label": "Contingent liability now certain",
+     "a": 800
+    },
+    {
+     "label": "Increase in buildings",
+     "a": 10000
+    },
+    {
+     "label": "Unrecorded investment brought in",
+     "a": 1500
+    },
+    {
+     "label": "Net profit on revaluation",
+     "a": 8700
+    }
+   ],
+   "tol": 0,
+   "explain": "Losses: 1,500 + 500 + 800 = 2,800. Gains: 10,000 + 1,500 = 11,500. Net profit = 8,700.",
+   "hint": "Gains (buildings, investment) less losses (provision, furniture, liability).",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "Part I — profit to the OLD partners",
+   "prompt": "Share the Part I profit between the old partners in their OLD ratio (2 : 1).",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Ramu's share",
+     "a": 5800
+    },
+    {
+     "label": "Gopu's share",
+     "a": 2900
+    }
+   ],
+   "tol": 0,
+   "explain": "8,700 × 2/3 = 5,800 and 8,700 × 1/3 = 2,900. Somu is not entitled — the profit was earned before he joined.",
+   "hint": "Old partners, old ratio.",
+   "points": 80,
+   "effects": {
+    "memo": -8700,
+    "capR": 5800,
+    "capG": 2900
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Part II — the reverse entries",
+   "prompt": "Now reverse the revaluation so assets return to their old values. The resulting loss is borne by ALL THREE partners in the NEW ratio (2 : 1 : 1).",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Ramu's share of loss",
+     "a": 4350
+    },
+    {
+     "label": "Gopu's share of loss",
+     "a": 2175
+    },
+    {
+     "label": "Somu's share of loss",
+     "a": 2175
+    }
+   ],
+   "tol": 0,
+   "explain": "The reversal is a loss of 8,700 shared 2 : 1 : 1 → 4,350, 2,175 and 2,175. Memorandum Revaluation A/c is now closed.",
+   "hint": "Reverse entries mean the same total, but now the new partner shares.",
+   "points": 120,
+   "effects": {
+    "memo": 8700,
+    "capR": -4350,
+    "capG": -2175,
+    "capS": -2175
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal: Somu's capital",
+   "prompt": "Somu pays Rs. 25,000 in cash. Pass the entry.",
+   "lines": [
+    {
+     "acct": "Cash A/c",
+     "dr": 25000
+    },
+    {
+     "acct": "Somu's Capital A/c",
+     "cr": 25000
+    }
+   ],
+   "narration": "Being cash brought in by Somu as capital",
+   "tol": 0,
+   "explain": "Cash is debited; Somu's capital account is credited.",
+   "hint": "A plain capital introduction.",
+   "points": 80,
+   "effects": {
+    "cih": 25000,
+    "capS": 25000
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Closing capitals",
+   "prompt": "What are the capital balances in the new firm?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Ramu's Capital",
+     "a": 61450
+    },
+    {
+     "label": "Gopu's Capital",
+     "a": 35725
+    },
+    {
+     "label": "Somu's Capital",
+     "a": 22825
+    }
+   ],
+   "tol": 0,
+   "explain": "Ramu: 60,000 + 5,800 − 4,350 = 61,450. Gopu: 35,000 + 2,900 − 2,175 = 35,725. Somu: 25,000 − 2,175 = 22,825.",
+   "hint": "Opening + Part I share − Part II share.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "Check the new Balance Sheet",
+   "prompt": "What is the total of the Balance Sheet after Somu's admission?",
+   "answer": 173000,
+   "tol": 0,
+   "explain": "Assets and liabilities stay at old values, so only Somu's 25,000 cash is added: 1,48,000 + 25,000 = 1,73,000.",
+   "hint": "Old total plus new cash.",
+   "points": 60,
+   "effects": {}
+  }
+ ],
+ "finalNote": "Old values retained — and the Balance Sheet balances at Rs. 1,73,000.",
+ "finalTotal": 173000,
+ "maxPoints": 670
+}
