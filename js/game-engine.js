@@ -63,7 +63,7 @@
 
     root.innerHTML = `
       <div class="quiz-header game-head">
-        <span class="tag">Module ${esc(String(entry.module))}</span>
+        <span class="tag">${esc(entry.moduleTitle)}</span>
         <span class="tag tag-diff">${esc(base.difficulty)}</span>
         <h1>${esc(base.title)}</h1>
         <p style="color:var(--ink-soft);margin:0;">${esc(base.subtitle)}</p>
