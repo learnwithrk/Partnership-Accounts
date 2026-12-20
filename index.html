@@ -29,7 +29,7 @@
     </div>
 
     <div class="section-head" id="games"><h2>Simulation games</h2><div class="rule"></div></div>
-    <div id="gameList" class="quiz-list">
+    <div id="gameList" class="game-grid">
       <div class="empty-note">Loading games…</div>
     </div>
 
@@ -80,39 +80,43 @@ QuizApp.renderTopbar();
 
 (async function loadGames() {
   const listEl = document.getElementById("gameList");
+  const esc = QuizApp.escapeHtml;
   try {
     const manifest = await (await fetch("games/manifest.json")).json();
     if (!manifest.length) {
-      listEl.innerHTML = `<div class="empty-note">No games published yet — check back soon.</div>`;
+      listEl.innerHTML = `<div class="empty-note" style="grid-column:1/-1">No games published yet — check back soon.</div>`;
       return;
     }
     let html = "", lastModule = null;
     manifest.forEach((g) => {
       if (g.module !== lastModule) {
-        html += `<div class="module-label">Module ${QuizApp.escapeHtml(String(g.module))} · ${QuizApp.escapeHtml(g.moduleTitle)}</div>`;
+        html += `<div class="module-label">Module ${esc(String(g.module))} · ${esc(g.moduleTitle)}</div>`;
         lastModule = g.module;
       }
-      let best = "";
-      try {
-        const b = JSON.parse(localStorage.getItem("pa_game_best_" + g.id) || "null");
-        if (b) best = ` · Your best: ${b.score}/${b.total}`;
-      } catch (e) { /* ignore */ }
+      let best = null;
+      try { best = JSON.parse(localStorage.getItem("pa_game_best_" + g.id) || "null"); } catch (e) { /* ignore */ }
+      const pct = best ? Math.round((best.score / best.total) * 100) : 0;
+      const diff = String(g.difficulty || "").toLowerCase();
       html += `
-      <div class="quiz-card">
-        <div class="num">${QuizApp.escapeHtml(g.num)}</div>
-        <div class="body">
-          <h3>${QuizApp.escapeHtml(g.title)}<span class="pill pill-diff">${QuizApp.escapeHtml(g.difficulty)}</span></h3>
-          <div class="meta">${QuizApp.escapeHtml(g.subtitle)}<br>Illustration ${QuizApp.escapeHtml(g.num)} · ${g.stepCount} steps · ${g.maxPoints} points${best}</div>
+      <div class="tile${best ? " played" : ""}">
+        <div class="tile-top">
+          <span class="tile-num">${esc(g.num)}</span>
+          <span class="tile-diff ${esc(diff)}">${esc(g.difficulty)}</span>
         </div>
-        <div class="actions">
-          <a class="btn btn-ghost" href="leaderboard.html?id=${encodeURIComponent("game-" + g.id)}">Leaderboard</a>
-          <a class="btn btn-primary" href="game.html?id=${encodeURIComponent(g.id)}">Play</a>
+        <h3>${esc(g.title)}</h3>
+        <p class="tile-sub">${esc(g.subtitle)}</p>
+        <div class="tile-meta">${g.stepCount} steps · ${g.maxPoints} pts</div>
+        <div class="tile-best">
+          <div class="tile-bar"><span style="width:${pct}%"></span></div>
+          <small>${best ? "Best " + best.score + "/" + best.total : "Not played yet"}</small>
         </div>
+        <a class="btn btn-primary tile-play" href="game.html?id=${encodeURIComponent(g.id)}">${best ? "Play again" : "Play"}</a>
+        <a class="tile-lb" href="leaderboard.html?id=${encodeURIComponent("game-" + g.id)}">Leaderboard</a>
       </div>`;
     });
     listEl.innerHTML = html;
   } catch (e) {
-    listEl.innerHTML = `<div class="empty-note">Couldn't load the game list (${QuizApp.escapeHtml(e.message)}).</div>`;
+    listEl.innerHTML = `<div class="empty-note" style="grid-column:1/-1">Couldn't load the game list (${esc(e.message)}).</div>`;
   }
 })();
 
