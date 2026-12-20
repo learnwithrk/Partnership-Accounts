@@ -1,0 +1,275 @@
+{
+ "id": "g24-whose-reserves",
+ "title": "Whose Reserves Are These?",
+ "subtitle": "Before D arrives, settle the accumulated profits",
+ "difficulty": "Easy",
+ "topic": "Accumulated profits and losses",
+ "firm": "A, B & C",
+ "scenario": "A, B and C share profits 2 : 2 : 1. They are about to admit D, but the Balance Sheet is full of reserves and funds. Which of them truly belong to the old partners — and how are they shared?",
+ "terms": [
+  "Old profit-sharing ratio: A : B : C = 2 : 2 : 1.",
+  "D is admitted as a partner.",
+  "The Investment is shown at Rs. 4,500 but its market value is Rs. 4,000.",
+  "Give the journal entry for the accumulated profits."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "creditors",
+    "label": "Creditors",
+    "side": "L",
+    "amount": 3000,
+    "hide0": false
+   },
+   {
+    "id": "capA",
+    "label": "A's Capital",
+    "side": "L",
+    "amount": 44000,
+    "hide0": false
+   },
+   {
+    "id": "capB",
+    "label": "B's Capital",
+    "side": "L",
+    "amount": 26000,
+    "hide0": false
+   },
+   {
+    "id": "capC",
+    "label": "C's Capital",
+    "side": "L",
+    "amount": 15000,
+    "hide0": false
+   },
+   {
+    "id": "gr",
+    "label": "General Reserve",
+    "side": "L",
+    "amount": 60000,
+    "hide0": false
+   },
+   {
+    "id": "mrf",
+    "label": "Machinery Replacement Fund",
+    "side": "L",
+    "amount": 10000,
+    "hide0": false
+   },
+   {
+    "id": "iff",
+    "label": "Investment Fluctuation Fund",
+    "side": "L",
+    "amount": 8000,
+    "hide0": false
+   },
+   {
+    "id": "cash",
+    "label": "Cash",
+    "side": "A",
+    "amount": 23500,
+    "hide0": false
+   },
+   {
+    "id": "mri",
+    "label": "Machinery Replacement Investment",
+    "side": "A",
+    "amount": 8000,
+    "hide0": false
+   },
+   {
+    "id": "inv",
+    "label": "Investment (market value Rs. 4,000)",
+    "side": "A",
+    "amount": 4500,
+    "hide0": false
+   },
+   {
+    "id": "stock",
+    "label": "Stock",
+    "side": "A",
+    "amount": 30000,
+    "hide0": false
+   },
+   {
+    "id": "debtors",
+    "label": "Debtors",
+    "side": "A",
+    "amount": 25000,
+    "hide0": false
+   },
+   {
+    "id": "gw",
+    "label": "Goodwill",
+    "side": "A",
+    "amount": 5000,
+    "hide0": false
+   },
+   {
+    "id": "mach",
+    "label": "Machinery",
+    "side": "A",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "lb",
+    "label": "Land & Building",
+    "side": "A",
+    "amount": 30000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "General Reserve A/c",
+  "Investment Fluctuation Fund A/c",
+  "Machinery Replacement Fund A/c",
+  "A's Capital A/c",
+  "B's Capital A/c",
+  "C's Capital A/c",
+  "D's Capital A/c",
+  "Profit & Loss A/c",
+  "Investment A/c",
+  "Creditors A/c"
+ ],
+ "steps": [
+  {
+   "type": "multi",
+   "title": "Spot the distributable balances",
+   "prompt": "Which of these liabilities are accumulated profits that belong to the OLD partners and must be shared among them?",
+   "options": [
+    "General Reserve",
+    "Investment Fluctuation Fund (after absorbing any loss on investment)",
+    "Machinery Replacement Fund",
+    "Creditors"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "General Reserve and the Investment Fluctuation Fund (after absorbing the loss) are accumulated profits. The Machinery Replacement Fund is really accumulated depreciation, so it is not divided. Creditors are outside liabilities.",
+   "hint": "Ask: is it a profit belonging to the partners, or a provision for a specific asset or an outside claim?",
+   "points": 80,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "Loss on investment",
+   "prompt": "The Investment stands at Rs. 4,500 but is worth only Rs. 4,000. What loss must the Investment Fluctuation Fund absorb?",
+   "answer": 500,
+   "tol": 0,
+   "explain": "4,500 − 4,000 = 500. The fund is applied first to this loss, and the investment is written down to market value.",
+   "hint": "Book value minus market value.",
+   "points": 60,
+   "effects": {
+    "iff": -500,
+    "inv": -500
+   }
+  },
+  {
+   "type": "number",
+   "title": "Total to be distributed",
+   "prompt": "What is the total accumulated profit to be shared among A, B and C?",
+   "answer": 67500,
+   "tol": 0,
+   "explain": "General Reserve 60,000 + Investment Fluctuation Fund (8,000 − 500) 7,500 = 67,500.",
+   "hint": "Add the two distributable balances.",
+   "points": 60,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "Each partner's share",
+   "prompt": "Share the total in the old ratio 2 : 2 : 1.",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "A's share",
+     "a": 27000
+    },
+    {
+     "label": "B's share",
+     "a": 27000
+    },
+    {
+     "label": "C's share",
+     "a": 13500
+    }
+   ],
+   "tol": 0,
+   "explain": "67,500 × 2/5 = 27,000 (A), 27,000 (B) and 67,500 × 1/5 = 13,500 (C).",
+   "hint": "Five parts in all: two, two and one.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "journal",
+   "title": "Journal: distribute the reserves",
+   "prompt": "Pass the entry that distributes the accumulated profits to the old partners.",
+   "lines": [
+    {
+     "acct": "General Reserve A/c",
+     "dr": 60000
+    },
+    {
+     "acct": "Investment Fluctuation Fund A/c",
+     "dr": 7500
+    },
+    {
+     "acct": "A's Capital A/c",
+     "cr": 27000
+    },
+    {
+     "acct": "B's Capital A/c",
+     "cr": 27000
+    },
+    {
+     "acct": "C's Capital A/c",
+     "cr": 13500
+    }
+   ],
+   "narration": "Being accumulated profits distributed in the old ratio of 2 : 2 : 1",
+   "tol": 0,
+   "explain": "Debit the reserves being closed; credit the old partners' capital accounts in the old ratio. The Machinery Replacement Fund stays.",
+   "hint": "Two debit lines and three credit lines.",
+   "points": 120,
+   "effects": {
+    "gr": -60000,
+    "iff": -7500,
+    "capA": 27000,
+    "capB": 27000,
+    "capC": 13500
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Capitals after the entry",
+   "prompt": "What are the old partners' capitals after the reserves are credited?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "A's Capital",
+     "a": 71000
+    },
+    {
+     "label": "B's Capital",
+     "a": 53000
+    },
+    {
+     "label": "C's Capital",
+     "a": 28500
+    }
+   ],
+   "tol": 0,
+   "explain": "A: 44,000 + 27,000 = 71,000. B: 26,000 + 27,000 = 53,000. C: 15,000 + 13,500 = 28,500.",
+   "hint": "Opening capital + share of reserves.",
+   "points": 100,
+   "effects": {}
+  }
+ ],
+ "finalNote": "The reserves now sit in the old partners' capitals — D can be admitted on a clean slate.",
+ "finalTotal": 165500,
+ "maxPoints": 520
+}

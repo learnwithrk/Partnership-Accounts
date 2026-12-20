@@ -1,0 +1,253 @@
+{
+ "id": "g31-sacrifice-and-gain",
+ "title": "Sacrifice & Gain",
+ "subtitle": "One old partner sacrifices — the other actually gains",
+ "difficulty": "Hard",
+ "topic": "Sacrificing ratio and gaining ratio",
+ "firm": "Jagat & Jeenath",
+ "scenario": "Jagat and Jeenath share profits 5 : 2. Srinath is admitted for 3/8ths with a new ratio of 2 : 3 : 3. Look closely: Jeenath's share actually goes UP. Who pays whom for goodwill?",
+ "terms": [
+  "Srinath brings Rs. 50,000 as capital and the necessary goodwill in cash for his 3/8th share.",
+  "Goodwill of the firm is valued at Rs. 70,000.",
+  "New ratio of Jagat : Jeenath : Srinath = 2 : 3 : 3."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "creditors",
+    "label": "Sundry Creditors",
+    "side": "L",
+    "amount": 65000,
+    "hide0": false
+   },
+   {
+    "id": "capJ",
+    "label": "Jagat's Capital",
+    "side": "L",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "capJe",
+    "label": "Jeenath's Capital",
+    "side": "L",
+    "amount": 35000,
+    "hide0": false
+   },
+   {
+    "id": "capS",
+    "label": "Srinath's Capital",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "gw",
+    "label": "Goodwill A/c (premium)",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "bank",
+    "label": "Bank",
+    "side": "A",
+    "amount": 5000,
+    "hide0": false
+   },
+   {
+    "id": "stock",
+    "label": "Stock",
+    "side": "A",
+    "amount": 10000,
+    "hide0": false
+   },
+   {
+    "id": "debtors",
+    "label": "Debtors",
+    "side": "A",
+    "amount": 15250,
+    "hide0": false
+   },
+   {
+    "id": "prov",
+    "label": "Less: PBDD",
+    "side": "A",
+    "amount": -250,
+    "hide0": false
+   },
+   {
+    "id": "pm",
+    "label": "Plant & Machinery",
+    "side": "A",
+    "amount": 25000,
+    "hide0": false
+   },
+   {
+    "id": "bldg",
+    "label": "Building",
+    "side": "A",
+    "amount": 85000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "Cash A/c",
+  "Bank A/c",
+  "Goodwill A/c",
+  "Jagat's Capital A/c",
+  "Jeenath's Capital A/c",
+  "Srinath's Capital A/c",
+  "Revaluation A/c",
+  "Profit & Loss A/c"
+ ],
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Who sacrifices, who gains?",
+   "prompt": "Old ratio Jagat : Jeenath = 5 : 2. New ratio Jagat : Jeenath : Srinath = 2 : 3 : 3. Compare each old partner's old and new share. What happens?",
+   "options": [
+    "Both Jagat and Jeenath sacrifice",
+    "Jagat sacrifices; Jeenath gains",
+    "Jeenath sacrifices; Jagat gains",
+    "Neither — the ratio is unchanged"
+   ],
+   "answer": 1,
+   "explain": "Jagat: 5/7 → 2/8 (a big fall). Jeenath: 2/7 → 3/8 (a rise). So Jagat sacrifices and Jeenath gains.",
+   "hint": "Convert 5/7, 2/7, 2/8 and 3/8 to a common denominator.",
+   "points": 50,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "Sacrifice and gain in 56ths",
+   "prompt": "Use a common denominator of 56. Enter the number of 56ths Jagat sacrifices and Jeenath gains.",
+   "col": "56ths",
+   "rows": [
+    {
+     "label": "Jagat's sacrifice (56ths)",
+     "a": 26
+    },
+    {
+     "label": "Jeenath's gain (56ths)",
+     "a": 5
+    }
+   ],
+   "tol": 0,
+   "explain": "Old: Jagat 40/56, Jeenath 16/56. New: Jagat 14/56, Jeenath 21/56, Srinath 21/56. Jagat sacrifices 26/56; Jeenath gains 5/56. Check: 26 − 5 = 21 = Srinath's share.",
+   "hint": "5/7 = 40/56; 2/8 = 14/56; 2/7 = 16/56; 3/8 = 21/56.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "Srinath's share of goodwill",
+   "prompt": "Goodwill of the firm is Rs. 70,000. What is Srinath's share of it?",
+   "answer": 26250,
+   "tol": 0,
+   "explain": "70,000 × 3/8 = 26,250.",
+   "hint": "Multiply the firm's goodwill by his share.",
+   "points": 60,
+   "effects": {}
+  },
+  {
+   "type": "journal",
+   "title": "Journal 1: Srinath's cash",
+   "prompt": "Srinath pays Rs. 50,000 as capital plus his goodwill share, all in cash. Pass the entry.",
+   "lines": [
+    {
+     "acct": "Cash A/c",
+     "dr": 76250
+    },
+    {
+     "acct": "Goodwill A/c",
+     "cr": 26250
+    },
+    {
+     "acct": "Srinath's Capital A/c",
+     "cr": 50000
+    }
+   ],
+   "narration": "Being cash brought in by Srinath towards capital and goodwill",
+   "tol": 0,
+   "explain": "Cash 50,000 + 26,250 = 76,250 is debited; capital and goodwill premium are credited.",
+   "hint": "One debit, two credits.",
+   "points": 100,
+   "effects": {
+    "bank": 76250,
+    "capS": 50000,
+    "gw": 26250
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal 2: settle the goodwill",
+   "prompt": "Jagat sacrificed 26/56ths of Rs. 70,000 = Rs. 32,500, but the premium is only Rs. 26,250. Jeenath, who gained 5/56ths, makes up the difference. Pass the entry.",
+   "lines": [
+    {
+     "acct": "Goodwill A/c",
+     "dr": 26250
+    },
+    {
+     "acct": "Jeenath's Capital A/c",
+     "dr": 6250
+    },
+    {
+     "acct": "Jagat's Capital A/c",
+     "cr": 32500
+    }
+   ],
+   "narration": "Being goodwill adjusted between the old partners",
+   "tol": 0,
+   "explain": "Jagat is credited 32,500 (26/56 × 70,000). Of this, 26,250 comes from Srinath's premium and 6,250 (5/56 × 70,000) from Jeenath, the gaining partner.",
+   "hint": "Gaining partner pays; sacrificing partner receives.",
+   "points": 120,
+   "effects": {
+    "gw": -26250,
+    "capJe": -6250,
+    "capJ": 32500
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Closing capitals",
+   "prompt": "What are the capital balances in the new firm?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Jagat's Capital",
+     "a": 72500
+    },
+    {
+     "label": "Jeenath's Capital",
+     "a": 28750
+    },
+    {
+     "label": "Srinath's Capital",
+     "a": 50000
+    }
+   ],
+   "tol": 0,
+   "explain": "Jagat: 40,000 + 32,500 = 72,500. Jeenath: 35,000 − 6,250 = 28,750. Srinath: 50,000.",
+   "hint": "Opening capital plus or minus the goodwill adjustment.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "Check the new Balance Sheet",
+   "prompt": "What is the total of the new Balance Sheet?",
+   "answer": 216250,
+   "tol": 0,
+   "explain": "Old total 1,40,000 + Srinath's cash 76,250 = 2,16,250.",
+   "hint": "Old total plus the new cash.",
+   "points": 60,
+   "effects": {}
+  }
+ ],
+ "finalNote": "The gainer paid the sacrificer — and the firm balances at Rs. 2,16,250.",
+ "finalTotal": 216250,
+ "maxPoints": 590
+}

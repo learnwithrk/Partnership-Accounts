@@ -1,0 +1,242 @@
+{
+ "id": "g25-capital-balancer",
+ "title": "The Capital Balancer",
+ "subtitle": "How much capital must Z bring?",
+ "difficulty": "Medium",
+ "topic": "Adjustment of capitals",
+ "firm": "X & Y",
+ "scenario": "X and Y share profits 5 : 3. Z is to be admitted on condition that he brings Rs. 64,000 as goodwill and HALF of the combined capitals of X and Y — but only after all adjustments. Clean the books first, then fix Z's capital.",
+ "terms": [
+  "Old ratio X : Y = 5 : 3.",
+  "Z brings Rs. 64,000 as goodwill.",
+  "Z brings half of the combined (adjusted) capitals of X and Y.",
+  "Revaluation account shows a loss of Rs. 11,200."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "creditors",
+    "label": "Creditors",
+    "side": "L",
+    "amount": 8000,
+    "hide0": false
+   },
+   {
+    "id": "capX",
+    "label": "X's Capital",
+    "side": "L",
+    "amount": 120000,
+    "hide0": false
+   },
+   {
+    "id": "capY",
+    "label": "Y's Capital",
+    "side": "L",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "capZ",
+    "label": "Z's Capital",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "reserve",
+    "label": "Reserve Fund",
+    "side": "L",
+    "amount": 32000,
+    "hide0": false
+   },
+   {
+    "id": "cash",
+    "label": "Cash",
+    "side": "A",
+    "amount": 6000,
+    "hide0": false
+   },
+   {
+    "id": "sundry",
+    "label": "Sundry Assets",
+    "side": "A",
+    "amount": 154000,
+    "hide0": false
+   },
+   {
+    "id": "pl",
+    "label": "Profit & Loss A/c (loss)",
+    "side": "A",
+    "amount": 40000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "X's Capital A/c",
+  "Y's Capital A/c",
+  "Z's Capital A/c",
+  "Profit & Loss A/c",
+  "Reserve Fund A/c",
+  "Revaluation A/c",
+  "Goodwill A/c",
+  "Cash A/c"
+ ],
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Who gets the reserve and bears the loss?",
+   "prompt": "The Reserve Fund (credit) and the Profit & Loss A/c (debit) already existed before Z. How are they dealt with?",
+   "options": [
+    "Shared by X and Y in their old ratio 5 : 3",
+    "Shared by X, Y and Z in the new ratio",
+    "Left in the Balance Sheet unchanged",
+    "Shared equally by X and Y"
+   ],
+   "answer": 0,
+   "explain": "Accumulated profits and losses belong to the old partners who earned them, so they are shared in the old ratio 5 : 3.",
+   "hint": "Z was not a partner when they were built up.",
+   "points": 50,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "Share of the P&L loss",
+   "prompt": "The Profit & Loss A/c shows a loss of Rs. 40,000. What does each old partner bear?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "X bears",
+     "a": 25000
+    },
+    {
+     "label": "Y bears",
+     "a": 15000
+    }
+   ],
+   "tol": 0,
+   "explain": "40,000 × 5/8 = 25,000 and 40,000 × 3/8 = 15,000.",
+   "hint": "Eight parts: five and three.",
+   "points": 80,
+   "effects": {
+    "pl": -40000,
+    "capX": -25000,
+    "capY": -15000
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Share of the Reserve Fund",
+   "prompt": "The Reserve Fund of Rs. 32,000 is credited to the old partners. What does each receive?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "X receives",
+     "a": 20000
+    },
+    {
+     "label": "Y receives",
+     "a": 12000
+    }
+   ],
+   "tol": 0,
+   "explain": "32,000 × 5/8 = 20,000 and 32,000 × 3/8 = 12,000.",
+   "hint": "Same ratio, opposite direction.",
+   "points": 80,
+   "effects": {
+    "reserve": -32000,
+    "capX": 20000,
+    "capY": 12000
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Share of the revaluation loss",
+   "prompt": "Revaluation of assets shows a loss of Rs. 11,200. What does each old partner bear?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "X bears",
+     "a": 7000
+    },
+    {
+     "label": "Y bears",
+     "a": 4200
+    }
+   ],
+   "tol": 0,
+   "explain": "11,200 × 5/8 = 7,000 and 11,200 × 3/8 = 4,200.",
+   "hint": "Revaluation result goes to the old partners in the old ratio.",
+   "points": 80,
+   "effects": {
+    "sundry": -11200,
+    "capX": -7000,
+    "capY": -4200
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Share of Z's goodwill",
+   "prompt": "Z brings Rs. 64,000 as goodwill. No sacrifice is stated, so it is shared by X and Y in their old ratio. How much does each get?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "X gets",
+     "a": 40000
+    },
+    {
+     "label": "Y gets",
+     "a": 24000
+    }
+   ],
+   "tol": 0,
+   "explain": "64,000 × 5/8 = 40,000 and 64,000 × 3/8 = 24,000. The cash stays in the business.",
+   "hint": "When nothing is said, the sacrifice is taken to be in the old ratio.",
+   "points": 80,
+   "effects": {
+    "cash": 64000,
+    "capX": 40000,
+    "capY": 24000
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Adjusted capitals",
+   "prompt": "What are X's and Y's capitals after ALL these adjustments?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "X's adjusted capital",
+     "a": 148000
+    },
+    {
+     "label": "Y's adjusted capital",
+     "a": 56800
+    }
+   ],
+   "tol": 0,
+   "explain": "X: 1,20,000 − 25,000 − 7,000 + 20,000 + 40,000 = 1,48,000. Y: 40,000 − 15,000 − 4,200 + 12,000 + 24,000 = 56,800.",
+   "hint": "Opening capital, less the losses, plus the reserve and goodwill.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "number",
+   "title": "Z's capital",
+   "prompt": "Z must bring half of the combined adjusted capitals of X and Y. How much?",
+   "answer": 102400,
+   "tol": 0,
+   "explain": "(1,48,000 + 56,800) = 2,04,800 × 1/2 = 1,02,400.",
+   "hint": "Add the two adjusted capitals, then halve.",
+   "points": 80,
+   "effects": {
+    "cash": 102400,
+    "capZ": 102400
+   }
+  }
+ ],
+ "finalNote": "Z brings Rs. 1,02,400 — half of X and Y's adjusted capitals — and the books balance.",
+ "finalTotal": 315200,
+ "maxPoints": 550
+}

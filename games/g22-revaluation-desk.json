@@ -1,0 +1,342 @@
+{
+ "id": "g22-revaluation-desk",
+ "title": "The Revaluation Desk",
+ "subtitle": "C joins A & B — record the revised values in the books",
+ "difficulty": "Medium",
+ "topic": "Revaluation of assets & liabilities (revised values recorded)",
+ "firm": "A & B",
+ "scenario": "A and B run a small trading firm and share profits 3 : 1. C has agreed to join with Rs. 20,000 of capital for a 1/4th share. Before he does, the partners revalue the firm's assets. You are the firm's accountant — post the entries and watch the books change.",
+ "terms": [
+  "C is admitted for a 1/4th share in future profits, bringing capital of Rs. 20,000.",
+  "Stock is depreciated by 5%.",
+  "Furniture is depreciated by 10%.",
+  "Building is revalued at Rs. 45,000.",
+  "Provision for doubtful debts is increased to Rs. 1,000."
+ ],
+ "board": {
+  "title": "The firm's books",
+  "lines": [
+   {
+    "id": "salary",
+    "label": "Salary due",
+    "side": "L",
+    "amount": 5000,
+    "hide0": false
+   },
+   {
+    "id": "creditors",
+    "label": "Creditors",
+    "side": "L",
+    "amount": 40000,
+    "hide0": false
+   },
+   {
+    "id": "capA",
+    "label": "A's Capital",
+    "side": "L",
+    "amount": 30000,
+    "hide0": false
+   },
+   {
+    "id": "capB",
+    "label": "B's Capital",
+    "side": "L",
+    "amount": 20000,
+    "hide0": false
+   },
+   {
+    "id": "capC",
+    "label": "C's Capital",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "reval",
+    "label": "Revaluation A/c",
+    "side": "L",
+    "amount": 0,
+    "hide0": true
+   },
+   {
+    "id": "stock",
+    "label": "Stock",
+    "side": "A",
+    "amount": 10000,
+    "hide0": false
+   },
+   {
+    "id": "prepaid",
+    "label": "Prepaid Insurance",
+    "side": "A",
+    "amount": 1000,
+    "hide0": false
+   },
+   {
+    "id": "debtors",
+    "label": "Debtors",
+    "side": "A",
+    "amount": 8000,
+    "hide0": false
+   },
+   {
+    "id": "prov",
+    "label": "Less: Provision for doubtful debts",
+    "side": "A",
+    "amount": -500,
+    "hide0": false
+   },
+   {
+    "id": "cash",
+    "label": "Cash",
+    "side": "A",
+    "amount": 18500,
+    "hide0": false
+   },
+   {
+    "id": "mach",
+    "label": "Machinery",
+    "side": "A",
+    "amount": 22000,
+    "hide0": false
+   },
+   {
+    "id": "bldg",
+    "label": "Buildings",
+    "side": "A",
+    "amount": 30000,
+    "hide0": false
+   },
+   {
+    "id": "furn",
+    "label": "Furniture",
+    "side": "A",
+    "amount": 6000,
+    "hide0": false
+   }
+  ]
+ },
+ "accounts": [
+  "Revaluation A/c",
+  "Stock A/c",
+  "Furniture A/c",
+  "Buildings A/c",
+  "Machinery A/c",
+  "Provision for Doubtful Debts A/c",
+  "A's Capital A/c",
+  "B's Capital A/c",
+  "C's Capital A/c",
+  "Cash A/c",
+  "Goodwill A/c",
+  "Profit & Loss A/c",
+  "Creditors A/c"
+ ],
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Who shares the revaluation result?",
+   "prompt": "The assets are revalued just before C is admitted. Who shares the resulting profit or loss — and in what ratio?",
+   "options": [
+    "All three partners (A, B and C) in the new ratio",
+    "The old partners (A and B) in their old ratio of 3 : 1",
+    "Only C, since the revaluation is for his benefit",
+    "A and B equally"
+   ],
+   "answer": 1,
+   "explain": "Revaluation happens before C joins, so the gain or loss belongs to the existing partners and is shared in their old ratio (3 : 1).",
+   "hint": "Whose assets were these before C arrived?",
+   "points": 50,
+   "effects": {}
+  },
+  {
+   "type": "ratio",
+   "title": "Warm-up: the new ratio",
+   "prompt": "C is to get a 1/4th share and A and B continue to share the remaining 3/4ths in 3 : 1. What is the new profit-sharing ratio A : B : C?",
+   "labels": [
+    "A",
+    "B",
+    "C"
+   ],
+   "answer": [
+    9,
+    3,
+    4
+   ],
+   "explain": "A = 3/4 × 3/4 = 9/16, B = 3/4 × 1/4 = 3/16, C = 4/16. So the new ratio is 9 : 3 : 4. (It is not needed for today's entries, but it governs all future profit-sharing.)",
+   "hint": "First find what is left for the old partners after C takes 1/4th.",
+   "points": 80,
+   "effects": {}
+  },
+  {
+   "type": "journal",
+   "title": "Journal: losses on revaluation",
+   "prompt": "Pass ONE compound entry for the decreases: stock −5%, furniture −10% and the extra provision for doubtful debts.",
+   "lines": [
+    {
+     "acct": "Revaluation A/c",
+     "dr": 1600
+    },
+    {
+     "acct": "Stock A/c",
+     "cr": 500
+    },
+    {
+     "acct": "Furniture A/c",
+     "cr": 600
+    },
+    {
+     "acct": "Provision for Doubtful Debts A/c",
+     "cr": 500
+    }
+   ],
+   "narration": "Being value of assets decreased on revaluation",
+   "tol": 0,
+   "explain": "Stock: 5% × 10,000 = 500. Furniture: 10% × 6,000 = 600. Provision rises from 500 to 1,000 = 500. Losses are debited to Revaluation A/c: 1,600 in all.",
+   "hint": "Debit the loss account (Revaluation A/c) and credit every asset that fell.",
+   "points": 120,
+   "effects": {
+    "stock": -500,
+    "furn": -600,
+    "prov": -500,
+    "reval": -1600
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal: gain on the building",
+   "prompt": "The building is revalued upwards. Pass the entry.",
+   "lines": [
+    {
+     "acct": "Buildings A/c",
+     "dr": 15000
+    },
+    {
+     "acct": "Revaluation A/c",
+     "cr": 15000
+    }
+   ],
+   "narration": "Being value of building increased",
+   "tol": 0,
+   "explain": "45,000 − 30,000 = 15,000 gain. An increase in an asset is debited to the asset and credited to Revaluation A/c.",
+   "hint": "An asset that increases is debited.",
+   "points": 80,
+   "effects": {
+    "bldg": 15000,
+    "reval": 15000
+   }
+  },
+  {
+   "type": "number",
+   "title": "Net revaluation profit",
+   "prompt": "What is the net profit on revaluation (gain less losses)?",
+   "answer": 13400,
+   "tol": 0,
+   "explain": "Gain 15,000 − losses 1,600 = 13,400 profit.",
+   "hint": "Total gains minus total losses.",
+   "points": 60,
+   "effects": {}
+  },
+  {
+   "type": "journal",
+   "title": "Journal: share the profit",
+   "prompt": "Transfer the revaluation profit to the partners who are entitled to it.",
+   "lines": [
+    {
+     "acct": "Revaluation A/c",
+     "dr": 13400
+    },
+    {
+     "acct": "A's Capital A/c",
+     "cr": 10050
+    },
+    {
+     "acct": "B's Capital A/c",
+     "cr": 3350
+    }
+   ],
+   "narration": "Being profit on revaluation transferred",
+   "tol": 0,
+   "explain": "13,400 shared 3 : 1 → A 10,050 and B 3,350. Revaluation A/c is now closed.",
+   "hint": "A gets 3/4ths and B gets 1/4th of 13,400.",
+   "points": 120,
+   "effects": {
+    "reval": -13400,
+    "capA": 10050,
+    "capB": 3350
+   }
+  },
+  {
+   "type": "journal",
+   "title": "Journal: C brings in capital",
+   "prompt": "C pays Rs. 20,000 in cash as his capital. Pass the entry.",
+   "lines": [
+    {
+     "acct": "Cash A/c",
+     "dr": 20000
+    },
+    {
+     "acct": "C's Capital A/c",
+     "cr": 20000
+    }
+   ],
+   "narration": "Being cash brought in by C as capital",
+   "tol": 0,
+   "explain": "Cash comes in (debit) and C's capital account is credited.",
+   "hint": "Cash is an asset that increases.",
+   "points": 80,
+   "effects": {
+    "cash": 20000,
+    "capC": 20000
+   }
+  },
+  {
+   "type": "grid",
+   "title": "Closing capitals",
+   "prompt": "What are the partners' capital balances in the new firm?",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "A's Capital",
+     "a": 40050
+    },
+    {
+     "label": "B's Capital",
+     "a": 23350
+    },
+    {
+     "label": "C's Capital",
+     "a": 20000
+    }
+   ],
+   "tol": 0,
+   "explain": "A: 30,000 + 10,050 = 40,050. B: 20,000 + 3,350 = 23,350. C: 20,000.",
+   "hint": "Opening capital + share of revaluation profit.",
+   "points": 100,
+   "effects": {}
+  },
+  {
+   "type": "grid",
+   "title": "Check the new Balance Sheet",
+   "prompt": "Fill in two figures from the new Balance Sheet.",
+   "col": "Rs.",
+   "rows": [
+    {
+     "label": "Cash balance",
+     "a": 38500
+    },
+    {
+     "label": "Total of the new Balance Sheet",
+     "a": 128400
+    }
+   ],
+   "tol": 0,
+   "explain": "Cash 18,500 + 20,000 = 38,500. Total: 95,000 + 13,400 (net revaluation gain) + 20,000 (C's cash) = 1,28,400.",
+   "hint": "Look at the books panel — or add up the changes.",
+   "points": 100,
+   "effects": {}
+  }
+ ],
+ "finalNote": "The Balance Sheet of A, B & C balances at Rs. 1,28,400.",
+ "finalTotal": 128400,
+ "maxPoints": 790
+}
