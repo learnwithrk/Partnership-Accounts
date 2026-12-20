@@ -705,3 +705,7 @@ footer {
   .tile-sub { font-size: 0.76rem; -webkit-line-clamp: 2; }
 }
 @media (max-width: 340px) { .game-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Footer visitor counter ---------- */
+.flag-counter { margin-top: 16px; }
+.flag-counter img { max-width: 100%; height: auto; }
