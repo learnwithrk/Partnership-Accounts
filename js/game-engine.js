@@ -63,7 +63,7 @@
 
     root.innerHTML = `
       <div class="quiz-header game-head">
-        <span class="tag">Module ${esc(String(entry.module))} &middot; Illustration ${esc(base.num)}</span>
+        <span class="tag">Module ${esc(String(entry.module))}</span>
         <span class="tag tag-diff">${esc(base.difficulty)}</span>
         <h1>${esc(base.title)}</h1>
         <p style="color:var(--ink-soft);margin:0;">${esc(base.subtitle)}</p>
@@ -148,7 +148,7 @@
             Full marks for a first-time answer; points reduce with each retry or hint. Finish with the books balanced.
           </div>
           <div class="g-actions"><button class="btn btn-primary" id="startBtn">Start simulation &rarr;</button></div>
-          ${base.source ? `<p class="g-source">Source: ${esc(base.source)} &middot; ${base.steps.length} steps &middot; ${maxPoints} points</p>` : ""}
+          <p class="g-source">${base.steps.length} steps &middot; ${maxPoints} points</p>
         </div>`;
       $("startBtn").addEventListener("click", () => { stepIdx = 0; renderStep(); });
     }
@@ -449,7 +449,7 @@
       try {
         await QuizApp.submitScore({
           quizId: "game-" + base.id,
-          quizTitle: "Simulation \u2014 Ill. " + base.num + ": " + base.title,
+          quizTitle: "Simulation \u2014 " + base.title,
           name: learnerName, score: score, total: maxPoints
         });
         $("savedNote").textContent = QuizApp.isFallback()
