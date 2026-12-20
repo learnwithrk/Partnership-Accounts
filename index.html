@@ -90,7 +90,7 @@ QuizApp.renderTopbar();
     let html = "", lastModule = null;
     manifest.forEach((g) => {
       if (g.module !== lastModule) {
-        html += `<div class="module-label">Module ${esc(String(g.module))} · ${esc(g.moduleTitle)}</div>`;
+        html += `<div class="module-label">${esc(g.moduleTitle)}</div>`;
         lastModule = g.module;
       }
       let best = null;
