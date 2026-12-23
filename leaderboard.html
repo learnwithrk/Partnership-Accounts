@@ -41,7 +41,7 @@
     if (quizId.indexOf("game-") === 0) {
       const gm = await (await fetch("games/manifest.json")).json();
       const ge = gm.find((g) => "game-" + g.id === quizId);
-      if (ge) title = "Simulation — Ill. " + ge.num + ": " + ge.title;
+      if (ge) title = "Simulation — " + ge.title;
     } else {
       const manifest = await (await fetch("quizzes/manifest.json")).json();
       const entry = manifest.find((q) => q.id === quizId);
