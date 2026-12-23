@@ -60,6 +60,7 @@
     const nextEntry = idx >= 0 ? manifest[idx + 1] : null;
 
     let state, stepIdx, score, streak, bestStreak, log, attempts, hintUsed, stepDone, lastDelta;
+    let questionOpen = false;
 
     root.innerHTML = `
       <div class="quiz-header game-head">
@@ -132,6 +133,36 @@
       });
       lastDelta = delta;
       renderBoard(delta);
+    }
+
+    /* ---------------- The question (expandable on every step) ---------------- */
+    function openingSheet() {
+      const side = (s) => {
+        const ls = base.board.lines.filter((l) => l.side === s && l.amount !== 0);
+        const total = ls.reduce((a, l) => a + l.amount, 0);
+        return `<div class="oq-col"><div class="b-head">${s === "L" ? "Liabilities" : "Assets"}</div>` +
+          ls.map((l) => `<div class="b-row"><span class="b-label">${esc(l.label)}</span><span class="b-amt${l.amount < 0 ? " neg" : ""}">${fmt(l.amount)}</span></div>`).join("") +
+          `<div class="b-tot"><span>Total</span><b>${fmt(total)}</b></div></div>`;
+      };
+      return `<div class="oq-grid">${side("L")}${side("A")}</div>`;
+    }
+
+    function questionPanel() {
+      return `<details class="g-question" id="qPanel"${questionOpen ? " open" : ""}>
+        <summary>View the question and adjustments</summary>
+        <div class="g-q-body">
+          <p class="g-story">${para(base.scenario)}</p>
+          <h4 class="g-sub">Terms of admission</h4>
+          <ul class="g-terms">${base.terms.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <h4 class="g-sub">Balance Sheet before admission</h4>
+          ${openingSheet()}
+        </div>
+      </details>`;
+    }
+
+    function bindQuestionPanel() {
+      const p = $("qPanel");
+      if (p) p.addEventListener("toggle", () => { questionOpen = p.open; });
     }
 
     /* ---------------- Briefing ---------------- */
@@ -316,7 +347,7 @@
       const step = base.steps[stepIdx];
       attempts = 0; hintUsed = false; stepDone = false;
       renderHud();
-      mainEl.innerHTML = `
+      mainEl.innerHTML = questionPanel() + `
         <div class="g-card step-card">
           <div class="g-eyebrow">Step ${stepIdx + 1} of ${base.steps.length} &middot; ${TYPE_LABEL[step.type]} &middot; ${step.points} pts</div>
           <h2>${esc(step.title)}</h2>
@@ -329,6 +360,7 @@
             <button class="btn btn-ghost" id="revealBtn" hidden>Show the answer</button>
           </div>
         </div>${renderLog()}`;
+      bindQuestionPanel();
       $("checkBtn").addEventListener("click", onCheck);
       $("hintBtn").addEventListener("click", onHint);
       $("revealBtn").addEventListener("click", onReveal);
